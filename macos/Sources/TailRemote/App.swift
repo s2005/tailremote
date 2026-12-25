@@ -165,7 +165,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                     exit(1)
                 }
                 RunLoop.main.perform(inModes: [.default]) {
-                    MainActor.assumeIsolated {
+                    MainActor.compatAssumeIsolated {
                         UITestHarness.run(delegate: self, args: CommandLine.arguments)
                     }
                 }
@@ -221,7 +221,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 object: nil,
                 queue: .main
             ) { [weak self] _ in
-                MainActor.assumeIsolated {
+                MainActor.compatAssumeIsolated {
                     self?.tailnetRecovery.handleWake()
                 }
             }

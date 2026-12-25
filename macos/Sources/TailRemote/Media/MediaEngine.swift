@@ -36,8 +36,8 @@ final class MediaEngine {
     private let backend: TailRTCBackend
     private var sessions: [String: ActiveSession] = [:]
     private var activity: NSObjectProtocol?
-    private nonisolated(unsafe) var screenWakeObserver: NSObjectProtocol?
-    private nonisolated(unsafe) var displayReconfigRegistered = false
+    private var screenWakeObserver: NSObjectProtocol?
+    private var displayReconfigRegistered = false
     private var captureRestartTask: Task<Void, Never>?
     var onAllSessionsClosed: (() -> Void)?
     var onSessionCountChanged: ((Int) -> Void)?

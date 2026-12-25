@@ -49,7 +49,7 @@ final class PlatformPower {
         releaseAssertion: @escaping (IOPMAssertionID) -> IOReturn = IOPMAssertionRelease,
         now: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime },
         scheduleAfter: @escaping ScheduleAfterOp = { delay, action in
-            let workItem = DispatchWorkItem { MainActor.assumeIsolated(action) }
+            let workItem = DispatchWorkItem { MainActor.compatAssumeIsolated(action) }
             DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: workItem)
             return { workItem.cancel() }
         }

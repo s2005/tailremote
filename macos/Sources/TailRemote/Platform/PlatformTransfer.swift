@@ -54,7 +54,7 @@ final class PlatformTransfer {
             }
             lastChangeCount = pasteboard.changeCount
             timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
-                Task { @MainActor in self?.pollPasteboard() }
+                Task { @MainActor [weak self] in self?.pollPasteboard() }
             }
         } else {
             timer?.invalidate()

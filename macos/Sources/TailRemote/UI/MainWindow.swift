@@ -251,13 +251,13 @@ final class HubViewController: NSViewController {
         model.onChange = { [weak self] state in self?.render(state) }
 
         let langObs = NotificationCenter.default.addObserver(forName: AppLanguage.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated {
+            MainActor.compatAssumeIsolated {
                 guard let self else { return }
                 self.render(self.model.makeState())
             }
         }
         let updObs = NotificationCenter.default.addObserver(forName: AppUpdater.didChangeNotification, object: model.updater, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated {
+            MainActor.compatAssumeIsolated {
                 guard let self else { return }
                 self.render(self.model.makeState())
             }

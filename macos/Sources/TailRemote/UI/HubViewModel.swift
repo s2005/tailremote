@@ -87,7 +87,7 @@ final class HubViewModel {
             _ context: String,
             _ rawError: String,
             _ status: String
-        ) -> Void = NonModalAlert.presentError
+        ) -> Void = { NonModalAlert.presentError(tag: $0, title: $1, summary: $2, context: $3, rawError: $4, status: $5) }
     }
     var serviceHooks = ServiceHooks()
 

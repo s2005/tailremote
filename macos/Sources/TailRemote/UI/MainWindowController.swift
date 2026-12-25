@@ -178,11 +178,11 @@ final class MainWindowController: NSObject {
     private func startPolling() {
         pollTimer?.invalidate()
         pollTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.model.refreshLocal() }
+            MainActor.compatAssumeIsolated { self?.model.refreshLocal() }
         }
         peerTimer?.invalidate()
         peerTimer = Timer.scheduledTimer(withTimeInterval: 8.0, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.model.refreshPeers(background: true) }
+            MainActor.compatAssumeIsolated { self?.model.refreshPeers(background: true) }
         }
     }
 }
