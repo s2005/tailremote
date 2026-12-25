@@ -35,13 +35,30 @@ enum MediaColor: Equatable {
     @MainActor
     static func supportsHDR(_ displayID: CGDirectDisplayID) -> Bool {
         #if arch(arm64)
+        let isAppleSilicon = true
+        #else
+        let isAppleSilicon = false
+        #endif
+        let isSupportedOS: Bool
         if #available(macOS 15.0, *) {
-            return NSScreen.screens.first {
+            isSupportedOS = true
+        } else {
+            isSupportedOS = false
+        }
+        #if compiler(>=6.0)
+        let captureAPIAvailable = true
+        #else
+        let captureAPIAvailable = false
+        #endif
+        return HDRCapturePolicy.supportsHDR(
+            isAppleSilicon: isAppleSilicon,
+            isSupportedOS: isSupportedOS,
+            captureAPIAvailable: captureAPIAvailable
+        ) {
+            NSScreen.screens.first {
                 ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value == displayID
             }.map { $0.maximumPotentialExtendedDynamicRangeColorComponentValue > 1 } ?? false
         }
-        #endif
-        return false
     }
 
     @MainActor
