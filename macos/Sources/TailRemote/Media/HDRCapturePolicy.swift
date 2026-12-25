@@ -5,6 +5,6 @@ enum HDRCapturePolicy {
         captureAPIAvailable: Bool,
         isHDRDisplay: () -> Bool
     ) -> Bool {
-        isAppleSilicon && isSupportedOS && isHDRDisplay()
+        isAppleSilicon && isSupportedOS && captureAPIAvailable && isHDRDisplay()
     }
 }
