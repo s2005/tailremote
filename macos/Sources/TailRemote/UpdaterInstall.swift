@@ -89,12 +89,6 @@ extension AppUpdater {
         onProgress: @escaping @Sendable (Double) -> Void,
         completion: @escaping @MainActor (Result<URL, Error>) -> Void
     ) -> URLSessionDownloadTask {
-        final class ProgressState: @unchecked Sendable {
-            let lock = NSLock()
-            var lastReport = Date.distantPast
-            var observation: NSKeyValueObservation?
-        }
-
         let config = makeSessionConfiguration()
         config.timeoutIntervalForRequest = 15
         config.timeoutIntervalForResource = 300
@@ -356,4 +350,11 @@ extension AppUpdater {
         try proc.run()
         return proc
     }
+}
+
+// Kept at file scope: swift.org toolchains (5.10.1, 6.2.3) crash on this class when it is declared inside a function.
+private final class ProgressState: @unchecked Sendable {
+    let lock = NSLock()
+    var lastReport = Date.distantPast
+    var observation: NSKeyValueObservation?
 }
